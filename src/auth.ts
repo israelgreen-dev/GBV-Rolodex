@@ -16,7 +16,7 @@ const SESSION_KEY = 'gbv_session'
 // admin     → SHA-256 of "admin"
 // gbv2024   → SHA-256 of "gbv2024"
 const DEFAULT_USER_HASH = '8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918'
-const DEFAULT_PASS_HASH = '13e4da8c8a86f6fd0a85d2d6be45cbc85e8e06e6f7a48e82b6c63c6c88c01d84'
+const DEFAULT_PASS_HASH = 'd95f675153d210197c74cff15f360081c1ad8d44f7cc55654d0d44a8528d10c6'
 
 /** Compute SHA-256 hex of a string. Uses the Web Crypto API (available in Electron renderer). */
 async function sha256(text: string): Promise<string> {

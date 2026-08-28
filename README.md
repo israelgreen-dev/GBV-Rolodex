@@ -169,6 +169,17 @@ Then extract to `node_modules/electron/dist/` and create `node_modules/electron/
 **Installer fails with symlink error**  
 → Run `app-builder download-artifact --name winCodeSign` once to pre-seed the cache, then rebuild.
 
+**Packaged app is blocked / silently never opens (Windows 11)**
+→ Windows **Smart App Control** blocks unsigned executables — including the
+built `GBV Rolodex.exe` and even electron-builder's downloaded NSIS tool
+(`spawn UNKNOWN` during `npm run dist`). Verified on this machine 2026-08-28
+(App Control policy state = ON). The code is fine; it is a machine policy.
+Options, pick one:
+  1. Run in dev mode instead: `npm run dev` (Electron's own signed binary — not blocked).
+  2. Sign the app with a trusted code-signing certificate (proper fix for distribution).
+  3. Turn off Smart App Control (Windows Security → App & browser control) —
+     note Windows cannot re-enable it without a reset.
+
 **Country dropdown not appearing**  
 → Fixed in v1.0 — the dropdown now uses a React Portal and renders outside all overflow containers.
 

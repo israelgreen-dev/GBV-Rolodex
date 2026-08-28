@@ -117,7 +117,7 @@
 }
 
 .editBtn {
-  opacity: 0;
+  opacity: 0.4;
   flex-shrink: 0;
   font-size: 13px;
   width: 26px;
@@ -128,10 +128,10 @@
   justify-content: center;
   color: var(--text-muted);
   transition: opacity .15s, background .15s;
+  cursor: pointer;
 }
 
-.fieldRow:hover .editBtn { opacity: 1; }
-.editBtn:hover { background: var(--bg); color: var(--primary); }
+.editBtn:hover { opacity: 1; background: var(--bg); color: var(--primary); }
 
 .editRow {
   display: flex;
